@@ -1,59 +1,61 @@
 # Majid Qasim — Personal Portfolio
 
-A responsive, single-page portfolio for a web developer working across WordPress, WooCommerce and front-end development.
+A custom-designed, responsive portfolio introducing Majid Qasim and his work across WordPress, WooCommerce and front-end development.
 
-## About the project
+## Design direction
 
-This portfolio presents a short professional introduction, development capabilities, selected browser projects and direct contact information. The layout uses a restrained editorial direction: warm neutral surfaces, a sharp red accent, large type and small interface details.
+The visual identity uses a warm paper base, cobalt blue, coral and acid-lime accents, expressive display typography and original CSS/SVG compositions. The layout is editorial rather than template-driven, with each section serving a clear purpose.
 
 ## Sections
 
 - Introduction and location
 - About and working approach
-- Selected projects with links to their source repositories
-- Development capabilities
-- Email and GitHub contact links
+- Selected development projects linking to their source repositories
+- WordPress, WooCommerce and front-end capabilities
+- Contact details and an email handoff form
 
 ## Built with
 
 - Semantic HTML5
-- CSS3 (Grid, Flexbox, custom properties and responsive media queries)
+- CSS3, custom properties, Grid and Flexbox
 - Vanilla JavaScript
+- Google Fonts: Manrope and DM Serif Display
 
-No framework, build process, external font, or third-party JavaScript dependency is required.
+No framework or build step is required.
 
 ## Run locally
 
-1. Clone or download this repository.
-2. Open `index.html` in a browser.
-3. For local development, use the VS Code Live Server extension if preferred.
+1. Clone this repository.
+2. Open the folder in your editor.
+3. Open index.html in a browser, or use a local server such as VS Code Live Server.
 
 ## Project structure
 
 ```text
 synent-task1-portfolio-majid/
 ├── index.html
+├── 404.html
+├── robots.txt
+├── sitemap.xml
 ├── css/
 │   └── style.css
 ├── js/
 │   └── main.js
-├── assets/
-│   ├── favicon.svg
-│   └── og-cover.svg
-└── README.md
+└── assets/
+    ├── favicon.svg
+    └── social-card.svg
 ```
 
-## Accessibility and responsive behaviour
+## Accessibility and performance notes
 
 - Semantic landmarks and a skip link
 - Keyboard-operable mobile navigation
-- Visible focus styles
-- Reduced-motion preference support
-- Responsive layouts for desktop, tablet and mobile
+- Visible focus indicators
+- Reduced-motion support
+- Lightweight CSS/SVG artwork without large image dependencies
+- Responsive layouts for mobile, tablet and desktop
 
-## Author
+## Contact
 
-**Majid Qasim**
-
-- GitHub: [majidqasim07-tech](https://github.com/majidqasim07-tech)
-- Email: [majidqasim06@gmail.com](mailto:majidqasim06@gmail.com)
+- Email: majidqasim06@gmail.com
+- GitHub: https://github.com/majidqasim07-tech

@@ -1,32 +1,59 @@
 # Majid Qasim — Personal Portfolio
 
-A responsive, single-page personal portfolio built with semantic HTML, modern CSS and vanilla JavaScript.
+A responsive, single-page portfolio for a web developer working across WordPress, WooCommerce and front-end development.
 
-## Features
-- Responsive layout for desktop, tablet and mobile screens
-- About, skills, selected work and contact sections
-- Mobile navigation toggle with accessible state attributes
-- Email contact link
-- Reduced-motion preference support
-- No framework or build step required
+## About the project
+
+This portfolio presents a short professional introduction, development capabilities, selected browser projects and direct contact information. The layout uses a restrained editorial direction: warm neutral surfaces, a sharp red accent, large type and small interface details.
+
+## Sections
+
+- Introduction and location
+- About and working approach
+- Selected projects with links to their source repositories
+- Development capabilities
+- Email and GitHub contact links
+
+## Built with
+
+- Semantic HTML5
+- CSS3 (Grid, Flexbox, custom properties and responsive media queries)
+- Vanilla JavaScript
+
+No framework, build process, external font, or third-party JavaScript dependency is required.
 
 ## Run locally
-1. Download or clone this repository.
-2. Open `index.html` in a browser, or use the VS Code Live Server extension.
+
+1. Clone or download this repository.
+2. Open `index.html` in a browser.
+3. For local development, use the VS Code Live Server extension if preferred.
 
 ## Project structure
+
 ```text
 synent-task1-portfolio-majid/
 ├── index.html
-├── style.css
-├── script.js
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── assets/
+│   ├── favicon.svg
+│   └── og-cover.svg
 └── README.md
 ```
 
-## Technologies
-- HTML5
-- CSS3 (Grid, Flexbox, media queries, custom properties)
-- Vanilla JavaScript
+## Accessibility and responsive behaviour
 
-## Customization
-Update the profile copy and contact details in `index.html`. Colors and typography are defined as CSS custom properties at the top of `style.css`.
+- Semantic landmarks and a skip link
+- Keyboard-operable mobile navigation
+- Visible focus styles
+- Reduced-motion preference support
+- Responsive layouts for desktop, tablet and mobile
+
+## Author
+
+**Majid Qasim**
+
+- GitHub: [majidqasim07-tech](https://github.com/majidqasim07-tech)
+- Email: [majidqasim06@gmail.com](mailto:majidqasim06@gmail.com)

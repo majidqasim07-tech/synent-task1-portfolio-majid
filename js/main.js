@@ -1,65 +1,77 @@
-(() => {
-  const menuButton = document.querySelector(".menu-button");
-  const nav = document.querySelector("#site-nav");
-  const year = document.querySelector("#year");
-  const form = document.querySelector("#contact-form");
-  const message = document.querySelector("#form-message");
+// Progressive enhancement: content and links work without this file.
+const $ = (s) => document.querySelector(s);
+document.documentElement.classList.add('js');
 
-  if (year) year.textContent = new Date().getFullYear();
+// Mobile menu
+const menu = $('.menu'), nav = $('#nav');
+menu.hidden = false;
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+  menu.textContent = open ? 'Close' : 'Menu';
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
+});
 
-  const closeMenu = () => {
-    if (!menuButton || !nav) return;
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-    nav.classList.remove("is-open");
-  };
+// Mark the section being read
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    const link = nav.querySelector(`a[href="#${target.id}"]`);
+    if (!link) return;
+    if (isIntersecting) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}, { rootMargin: '-45% 0px -54% 0px' });
+document.querySelectorAll('main section').forEach((s) => observer.observe(s));
 
-  if (menuButton && nav) {
-    menuButton.addEventListener("click", () => {
-      const open = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!open));
-      menuButton.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
-      nav.classList.toggle("is-open", !open);
-    });
-    nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-        menuButton.focus();
-      }
-    });
-    window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 641px)").matches) closeMenu();
-    });
+// Product card demo
+const demo = $('.demo'), add = $('.add'), cart = $('.cart'), controls = $('.controls');
+let count = 0;
+controls.hidden = false;
+add.disabled = false;
+function sale(on) {
+  $('.badge').hidden = !on;
+  $('.price del').hidden = !on;
+  $('.price span').textContent = on ? 'Rs 1,800' : 'Rs 2,000';
+}
+sale(false);
+add.addEventListener('click', () => {
+  count += 1;
+  cart.textContent = `${count} ${count === 1 ? 'item' : 'items'} in demo cart`;
+});
+controls.addEventListener('change', ({ target }) => {
+  if (target.name === 'accent') demo.dataset.accent = target.value;
+  if (target.id === 'wide') demo.dataset.layout = target.checked ? 'side' : 'stack';
+  if (target.id === 'sale') sale(target.checked);
+});
+$('.reset').addEventListener('click', () => {
+  controls.querySelectorAll('input').forEach((i) => { i.checked = i.value === 'cobalt'; });
+  demo.dataset.accent = 'cobalt';
+  demo.dataset.layout = 'stack';
+  sale(false);
+  count = 0;
+  cart.textContent = 'Cart is empty';
+});
+
+// Contact
+const copy = $('.copy'), form = $('form');
+copy.hidden = false;
+form.hidden = false;
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('majidqasim06@gmail.com');
+    $('.copied').textContent = 'Email address copied.';
+  } catch {
+    $('.copied').textContent = 'Copy failed. Select the address above and copy it.';
   }
-
-  const revealItems = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const observer = new IntersectionObserver((entries, activeObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          activeObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealItems.forEach((item) => observer.observe(item));
-  } else {
-    revealItems.forEach((item) => item.classList.add("is-visible"));
-  }
-
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const input = form.querySelector('input[name="email"]');
-      if (!input || !input.checkValidity()) {
-        if (input) input.reportValidity();
-        return;
-      }
-      const subject = encodeURIComponent("Website enquiry");
-      const body = encodeURIComponent("Hi Majid,\n\nI'd like to talk about a project.\n\nYou can reach me at: " + input.value + "\n");
-      if (message) message.textContent = "Your email app is opening with the enquiry ready to send.";
-      window.location.href = "mailto:majidqasim06@gmail.com?subject=" + subject + "&body=" + body;
-    });
-  }
-})();
+});
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#name').value.trim(), message = $('#msg').value.trim();
+  if (!name || !message) { $('.sent').textContent = 'Enter your name and a message.'; return; }
+  $('.sent').textContent = 'Opening your email app. If nothing happens, write to the address shown.';
+  location.href = `mailto:majidqasim06@gmail.com?subject=${encodeURIComponent('Portfolio enquiry from ' + name)}&body=${encodeURIComponent(message)}`;
+});
